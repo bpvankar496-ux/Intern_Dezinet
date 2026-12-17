@@ -3,8 +3,8 @@
 Welcome to **PRJ-013 — AI Workflow Generation Engine**!
 If you have never used Git or CIKSHA Git before, don't worry — just follow these steps in order from Step 1 to Step 7.
 
-- **Repository:** `@dezinet/prj-013-ai-workflow-generation-engine`
-- **Repository URL:** https://git.ciksha.com/@dezinet/prj-013-ai-workflow-generation-engine
+- **Repository:** `@dezinet/ai-workflow-generation-engine`
+- **Repository URL:** https://git.ciksha.com/@dezinet/ai-workflow-generation-engine
 - **Team Members:**
 - Mahi singh thakur (Intern_2026600, @m7hiii)
 - Peetani Bandhavi Rashmi (Intern_20261248, @bandhavi7)
@@ -68,11 +68,11 @@ ciksha auth login --web --configure-git
    ```
 2. Download (clone) this repository into that folder:
    ```bash
-   ciksha repo clone @dezinet/prj-013-ai-workflow-generation-engine
+   ciksha repo clone @dezinet/ai-workflow-generation-engine
    ```
 3. Go inside the downloaded project folder:
    ```bash
-   cd prj-013-ai-workflow-generation-engine
+   cd ai-workflow-generation-engine
    ```
 
 Now you have the full project on your laptop! Open this folder in **VS Code** (or your favorite code editor).
@@ -126,7 +126,7 @@ ciksha pr create --title "Short title of your work" --head feat/initial-setup --
 ```
 
 You can also view and manage your Pull Request on the web at:
-https://git.ciksha.com/@dezinet/prj-013-ai-workflow-generation-engine/pulls
+https://git.ciksha.com/@dezinet/ai-workflow-generation-engine/pulls
 
 ---
 
@@ -152,7 +152,7 @@ git checkout -b feat/next-task
 | What you want to do | Command |
 | :--- | :--- |
 | Check login status | `ciksha auth status` |
-| Download repo | `ciksha repo clone @dezinet/prj-013-ai-workflow-generation-engine` |
+| Download repo | `ciksha repo clone @dezinet/ai-workflow-generation-engine` |
 | Create & switch to branch | `git checkout -b feat/my-task` |
 | See changed files | `git status` |
 | Save changes locally | `git add .` then `git commit -m "message"` |
