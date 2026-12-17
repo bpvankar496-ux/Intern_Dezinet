@@ -1,0 +1,30 @@
+services:
+  ai-generator:
+    build: { context: ., dockerfile: services/ai-generator/Dockerfile }
+    environment:
+      - LLM_PROVIDER=${LLM_PROVIDER:-}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - LLM_MODEL=${LLM_MODEL:-}
+
+  api-gateway:
+    build: { context: ., dockerfile: services/api-gateway/Dockerfile }
+    environment:
+      - AI_SERVICE_URL=ai-generator:50051
+      - LLM_LIMIT_PER_HOUR=${LLM_LIMIT_PER_HOUR:-30}
+    ports: ["4000:4000"]
+    volumes: ["wf-data:/data"]
+    depends_on: [ai-generator]
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      args:
+        NEXT_PUBLIC_GRAPHQL_URL: ${NEXT_PUBLIC_GRAPHQL_URL:-http://localhost:4000/}
+    ports: ["3000:3000"]
+    depends_on: [api-gateway]
+
+volumes:
+  wf-data:

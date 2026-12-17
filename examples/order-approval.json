@@ -1,0 +1,7 @@
+{"workflow_id":"WF-ORDER","name":"Order Approval",
+ "nodes":[{"id":"start","type":"start","label":"Order Received"},{"id":"pay","type":"process","label":"Verify Payment"},
+  {"id":"dec","type":"condition","label":"Payment OK?"},{"id":"ok","type":"process","label":"Approve Order"},
+  {"id":"no","type":"process","label":"Reject Order"},{"id":"end","type":"end","label":"Notify Customer"}],
+ "edges":[{"source":"start","target":"pay"},{"source":"pay","target":"dec"},
+  {"source":"dec","target":"ok","condition":"yes"},{"source":"dec","target":"no","condition":"no"},
+  {"source":"ok","target":"end"},{"source":"no","target":"end"}]}

@@ -1,0 +1,39 @@
+syntax = "proto3";
+package workflow;
+
+service WorkflowGenerator {
+  rpc GenerateWorkflow(GenerateRequest) returns (GenerateResponse);
+  rpc RefineWorkflow(RefineRequest) returns (GenerateResponse);
+  rpc ValidateWorkflow(ValidateRequest) returns (ValidateResponse);
+  rpc ReviewWorkflow(ReviewRequest) returns (ReviewResponse);
+}
+
+message GenerateRequest { string prompt = 1; }
+message RefineRequest {
+  string workflow_json = 1;
+  string instruction = 2;
+}
+message GenerateResponse {
+  string workflow_json = 1;
+  bool success = 2;
+  string message = 3;
+}
+message ValidateRequest { string workflow_json = 1; }
+message ValidateResponse {
+  bool valid = 1;
+  string message = 2;
+  repeated string errors = 3;
+}
+message ReviewRequest { string workflow_json = 1; }
+message Suggestion {
+  string severity = 1;
+  string title = 2;
+  string detail = 3;
+  string node_id = 4;
+}
+message ReviewResponse {
+  bool success = 1;
+  string message = 2;
+  repeated Suggestion suggestions = 3;
+  string source = 4;
+}

@@ -1,0 +1,216 @@
+[
+ {
+  "tier": "simple",
+  "prompt": "Customer places an order. Verify payment. If payment is successful, approve the order. Otherwise, reject the order. Notify the customer.",
+  "keywords": [
+   "verify payment",
+   "approve",
+   "reject",
+   "notify"
+  ],
+  "min_conditions": 1
+ },
+ {
+  "tier": "simple",
+  "prompt": "Employee submits a leave request. Manager reviews the request. If approved, update the leave balance, otherwise notify the employee.",
+  "keywords": [
+   "submits",
+   "reviews",
+   "leave balance",
+   "notify"
+  ],
+  "min_conditions": 1
+ },
+ {
+  "tier": "simple",
+  "prompt": "User fills the registration form, then verify the email. If the email is verified, create the account. Otherwise, send a reminder.",
+  "keywords": [
+   "registration",
+   "verify the email",
+   "create the account",
+   "reminder"
+  ],
+  "min_conditions": 1
+ },
+ {
+  "tier": "simple",
+  "prompt": "1. Receive support ticket\n2. Assign to agent\n3. Resolve the issue\n4. Close the ticket",
+  "keywords": [
+   "receive",
+   "assign",
+   "resolve",
+   "close"
+  ],
+  "min_conditions": 0
+ },
+ {
+  "tier": "simple",
+  "prompt": "Student applies for admission. Check eligibility. If eligible, schedule an interview. Otherwise, send a rejection letter.",
+  "keywords": [
+   "applies",
+   "eligibility",
+   "interview",
+   "rejection"
+  ],
+  "min_conditions": 1
+ },
+ {
+  "tier": "simple",
+  "prompt": "Customer requests a refund. If the item is damaged, approve the refund, otherwise reject the refund.",
+  "keywords": [
+   "requests",
+   "approve",
+   "reject"
+  ],
+  "min_conditions": 1
+ },
+ {
+  "tier": "simple",
+  "prompt": "Receive invoice, then validate the invoice, then send it for approval, then process payment.",
+  "keywords": [
+   "receive",
+   "validate",
+   "approval",
+   "process payment"
+  ],
+  "min_conditions": 0
+ },
+ {
+  "tier": "simple",
+  "prompt": "Candidate submits resume. HR screens the resume. If shortlisted, schedule an interview. Otherwise, send a regret email.",
+  "keywords": [
+   "submits",
+   "screens",
+   "interview",
+   "regret"
+  ],
+  "min_conditions": 1
+ },
+ {
+  "tier": "simple",
+  "prompt": "Server alert is raised. Engineer investigates the issue. Fix the problem. Write a postmortem.",
+  "keywords": [
+   "alert",
+   "investigates",
+   "fix",
+   "postmortem"
+  ],
+  "min_conditions": 0
+ },
+ {
+  "tier": "simple",
+  "prompt": "When a bug is reported, triage the bug. If the bug is critical, fix it immediately, otherwise add it to the backlog.",
+  "keywords": [
+   "reported",
+   "triage",
+   "fix it",
+   "backlog"
+  ],
+  "min_conditions": 1
+ },
+ {
+  "tier": "simple",
+  "prompt": "Visitor signs up for the newsletter. Send a confirmation email. Add the visitor to the mailing list.",
+  "keywords": [
+   "signs up",
+   "confirmation",
+   "mailing list"
+  ],
+  "min_conditions": 0
+ },
+ {
+  "tier": "simple",
+  "prompt": "Order is packed. If the address is valid, ship the order. Otherwise, contact the customer.",
+  "keywords": [
+   "packed",
+   "ship",
+   "contact"
+  ],
+  "min_conditions": 1
+ },
+ {
+  "tier": "complex",
+  "prompt": "After the order is approved, simultaneously reserve inventory and charge the card. Once both are done, ship the order.",
+  "keywords": [
+   "reserve inventory",
+   "charge the card",
+   "ship"
+  ],
+  "fork": true
+ },
+ {
+  "tier": "complex",
+  "prompt": "Check if the customer is a member. If member, apply the discount. Then check stock. If in stock, ship the order, otherwise notify the customer about the delay.",
+  "keywords": [
+   "discount",
+   "ship",
+   "delay"
+  ],
+  "min_conditions": 2
+ },
+ {
+  "tier": "complex",
+  "prompt": "Classify the ticket as low, medium or high priority. Route low priority to self-service, medium to support and high to an engineer.",
+  "keywords": [
+   "self-service",
+   "support",
+   "engineer"
+  ],
+  "min_conditions": 1,
+  "max_branches": 3
+ },
+ {
+  "tier": "complex",
+  "prompt": "The employee submits an expense. The manager approves it. If the amount is above 1000, the finance head must also approve.",
+  "keywords": [
+   "submits",
+   "manager",
+   "finance"
+  ],
+  "min_conditions": 1,
+  "min_approvals": 2
+ },
+ {
+  "tier": "complex",
+  "prompt": "Backup the database every night, verify the backup, and alert the admin if verification fails.",
+  "keywords": [
+   "backup",
+   "verify",
+   "alert"
+  ],
+  "min_conditions": 1
+ },
+ {
+  "tier": "complex",
+  "prompt": "Customer calls support. If they are angry, escalate to a supervisor. If the issue is billing, transfer to billing, else handle it directly.",
+  "keywords": [
+   "calls",
+   "supervisor",
+   "billing",
+   "directly"
+  ],
+  "min_conditions": 2
+ },
+ {
+  "tier": "complex",
+  "prompt": "Publish an article after the editor approves it and legal has reviewed it.",
+  "keywords": [
+   "editor",
+   "legal",
+   "publish"
+  ],
+  "fork": true
+ },
+ {
+  "tier": "complex",
+  "prompt": "Process a loan application: collect documents, run credit check, and if score is above 700 approve else reject; notify the applicant either way.",
+  "keywords": [
+   "collect documents",
+   "credit check",
+   "approve",
+   "reject",
+   "notify"
+  ],
+  "min_conditions": 1
+ }
+]

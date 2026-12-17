@@ -1,0 +1,553 @@
+[
+ {
+  "key": "leave",
+  "category": "HR",
+  "title": "Employee leave approval",
+  "description": "Manager approves or rejects a leave request.",
+  "workflow": {
+   "workflow_id": "WF-TPL-LEAVE",
+   "name": "Leave Approval",
+   "nodes": [
+    {
+     "id": "start",
+     "type": "start",
+     "label": "Leave request submitted"
+    },
+    {
+     "id": "review",
+     "type": "approval",
+     "label": "Manager review",
+     "role": "Manager",
+     "sla": "2 days"
+    },
+    {
+     "id": "dec",
+     "type": "condition",
+     "label": "Approved?"
+    },
+    {
+     "id": "update",
+     "type": "process",
+     "label": "Update leave balance",
+     "role": "HR"
+    },
+    {
+     "id": "ok",
+     "type": "process",
+     "label": "Notify employee of approval"
+    },
+    {
+     "id": "rej",
+     "type": "process",
+     "label": "Notify employee of rejection"
+    },
+    {
+     "id": "end",
+     "type": "end",
+     "label": "Done"
+    }
+   ],
+   "edges": [
+    {
+     "source": "start",
+     "target": "review"
+    },
+    {
+     "source": "review",
+     "target": "dec"
+    },
+    {
+     "source": "dec",
+     "target": "update",
+     "condition": "yes"
+    },
+    {
+     "source": "dec",
+     "target": "rej",
+     "condition": "no"
+    },
+    {
+     "source": "update",
+     "target": "ok"
+    },
+    {
+     "source": "ok",
+     "target": "end"
+    },
+    {
+     "source": "rej",
+     "target": "end"
+    }
+   ]
+  }
+ },
+ {
+  "key": "onboarding",
+  "category": "HR",
+  "title": "Employee onboarding",
+  "description": "IT accounts, desk and orientation are prepared in parallel.",
+  "workflow": {
+   "workflow_id": "WF-TPL-ONBOARDING",
+   "name": "Employee Onboarding",
+   "nodes": [
+    {
+     "id": "start",
+     "type": "start",
+     "label": "Offer accepted"
+    },
+    {
+     "id": "docs",
+     "type": "process",
+     "label": "Collect documents",
+     "role": "HR"
+    },
+    {
+     "id": "fork",
+     "type": "fork",
+     "label": "Prepare in parallel"
+    },
+    {
+     "id": "acc",
+     "type": "process",
+     "label": "Create accounts",
+     "role": "IT",
+     "sla": "1 day"
+    },
+    {
+     "id": "desk",
+     "type": "process",
+     "label": "Arrange desk and laptop",
+     "role": "Admin",
+     "sla": "3 days"
+    },
+    {
+     "id": "orient",
+     "type": "process",
+     "label": "Schedule orientation",
+     "role": "HR"
+    },
+    {
+     "id": "join",
+     "type": "join",
+     "label": "All ready"
+    },
+    {
+     "id": "welcome",
+     "type": "process",
+     "label": "Send welcome email",
+     "role": "HR"
+    },
+    {
+     "id": "end",
+     "type": "end",
+     "label": "Onboarded"
+    }
+   ],
+   "edges": [
+    {
+     "source": "start",
+     "target": "docs"
+    },
+    {
+     "source": "docs",
+     "target": "fork"
+    },
+    {
+     "source": "fork",
+     "target": "acc"
+    },
+    {
+     "source": "fork",
+     "target": "desk"
+    },
+    {
+     "source": "fork",
+     "target": "orient"
+    },
+    {
+     "source": "acc",
+     "target": "join"
+    },
+    {
+     "source": "desk",
+     "target": "join"
+    },
+    {
+     "source": "orient",
+     "target": "join"
+    },
+    {
+     "source": "join",
+     "target": "welcome"
+    },
+    {
+     "source": "welcome",
+     "target": "end"
+    }
+   ]
+  }
+ },
+ {
+  "key": "order",
+  "category": "Sales",
+  "title": "Order fulfilment",
+  "description": "Verify payment, then pack and invoice in parallel.",
+  "workflow": {
+   "workflow_id": "WF-TPL-ORDER",
+   "name": "Order Fulfilment",
+   "nodes": [
+    {
+     "id": "start",
+     "type": "start",
+     "label": "Order placed"
+    },
+    {
+     "id": "verify",
+     "type": "process",
+     "label": "Verify payment"
+    },
+    {
+     "id": "payok",
+     "type": "condition",
+     "label": "Payment OK?"
+    },
+    {
+     "id": "fork",
+     "type": "fork",
+     "label": "Fulfil in parallel"
+    },
+    {
+     "id": "pack",
+     "type": "process",
+     "label": "Pack the order",
+     "role": "Warehouse"
+    },
+    {
+     "id": "bill",
+     "type": "process",
+     "label": "Generate invoice",
+     "role": "Finance"
+    },
+    {
+     "id": "join",
+     "type": "join",
+     "label": "Ready to ship"
+    },
+    {
+     "id": "ship",
+     "type": "process",
+     "label": "Ship the order",
+     "role": "Warehouse"
+    },
+    {
+     "id": "rej",
+     "type": "process",
+     "label": "Notify customer of failure"
+    },
+    {
+     "id": "end",
+     "type": "end",
+     "label": "Done"
+    }
+   ],
+   "edges": [
+    {
+     "source": "start",
+     "target": "verify"
+    },
+    {
+     "source": "verify",
+     "target": "payok"
+    },
+    {
+     "source": "payok",
+     "target": "fork",
+     "condition": "yes"
+    },
+    {
+     "source": "payok",
+     "target": "rej",
+     "condition": "no"
+    },
+    {
+     "source": "fork",
+     "target": "pack"
+    },
+    {
+     "source": "fork",
+     "target": "bill"
+    },
+    {
+     "source": "pack",
+     "target": "join"
+    },
+    {
+     "source": "bill",
+     "target": "join"
+    },
+    {
+     "source": "join",
+     "target": "ship"
+    },
+    {
+     "source": "ship",
+     "target": "end"
+    },
+    {
+     "source": "rej",
+     "target": "end"
+    }
+   ]
+  }
+ },
+ {
+  "key": "bug",
+  "category": "IT",
+  "title": "Bug triage",
+  "description": "Triage a bug, fix it now or backlog it.",
+  "workflow": {
+   "workflow_id": "WF-TPL-BUG",
+   "name": "Bug Triage",
+   "nodes": [
+    {
+     "id": "start",
+     "type": "start",
+     "label": "Bug reported"
+    },
+    {
+     "id": "triage",
+     "type": "process",
+     "label": "Triage the bug",
+     "role": "QA"
+    },
+    {
+     "id": "dec",
+     "type": "condition",
+     "label": "Critical?"
+    },
+    {
+     "id": "fix",
+     "type": "process",
+     "label": "Fix immediately",
+     "role": "Engineer",
+     "sla": "1 day"
+    },
+    {
+     "id": "backlog",
+     "type": "process",
+     "label": "Add to backlog",
+     "role": "Product Owner"
+    },
+    {
+     "id": "notify",
+     "type": "process",
+     "label": "Notify the reporter"
+    },
+    {
+     "id": "end",
+     "type": "end",
+     "label": "Done"
+    }
+   ],
+   "edges": [
+    {
+     "source": "start",
+     "target": "triage"
+    },
+    {
+     "source": "triage",
+     "target": "dec"
+    },
+    {
+     "source": "dec",
+     "target": "fix",
+     "condition": "yes"
+    },
+    {
+     "source": "dec",
+     "target": "backlog",
+     "condition": "no"
+    },
+    {
+     "source": "fix",
+     "target": "notify"
+    },
+    {
+     "source": "backlog",
+     "target": "notify"
+    },
+    {
+     "source": "notify",
+     "target": "end"
+    }
+   ]
+  }
+ },
+ {
+  "key": "expense",
+  "category": "Finance",
+  "title": "Expense approval",
+  "description": "Finance head approves large expenses too.",
+  "workflow": {
+   "workflow_id": "WF-TPL-EXPENSE",
+   "name": "Expense Approval",
+   "nodes": [
+    {
+     "id": "start",
+     "type": "start",
+     "label": "Expense submitted"
+    },
+    {
+     "id": "mgr",
+     "type": "approval",
+     "label": "Manager approval",
+     "role": "Manager",
+     "sla": "2 days"
+    },
+    {
+     "id": "dec",
+     "type": "condition",
+     "label": "Amount above 1000?"
+    },
+    {
+     "id": "fin",
+     "type": "approval",
+     "label": "Finance head approval",
+     "role": "Finance Head",
+     "sla": "3 days"
+    },
+    {
+     "id": "pay",
+     "type": "process",
+     "label": "Reimburse employee",
+     "role": "Finance"
+    },
+    {
+     "id": "end",
+     "type": "end",
+     "label": "Paid"
+    }
+   ],
+   "edges": [
+    {
+     "source": "start",
+     "target": "mgr"
+    },
+    {
+     "source": "mgr",
+     "target": "dec"
+    },
+    {
+     "source": "dec",
+     "target": "fin",
+     "condition": "yes"
+    },
+    {
+     "source": "dec",
+     "target": "pay",
+     "condition": "no"
+    },
+    {
+     "source": "fin",
+     "target": "pay"
+    },
+    {
+     "source": "pay",
+     "target": "end"
+    }
+   ]
+  }
+ },
+ {
+  "key": "loan",
+  "category": "Finance",
+  "title": "Loan application",
+  "description": "Documents, credit check and manager approval.",
+  "workflow": {
+   "workflow_id": "WF-TPL-LOAN",
+   "name": "Loan Application",
+   "nodes": [
+    {
+     "id": "start",
+     "type": "start",
+     "label": "Application received"
+    },
+    {
+     "id": "doc",
+     "type": "process",
+     "label": "Collect documents"
+    },
+    {
+     "id": "cr",
+     "type": "process",
+     "label": "Run credit check",
+     "role": "Risk"
+    },
+    {
+     "id": "dec",
+     "type": "condition",
+     "label": "Score above 700?"
+    },
+    {
+     "id": "mgr",
+     "type": "approval",
+     "label": "Manager approval",
+     "role": "Manager",
+     "sla": "2 days"
+    },
+    {
+     "id": "rej",
+     "type": "process",
+     "label": "Send rejection letter"
+    },
+    {
+     "id": "pay",
+     "type": "process",
+     "label": "Disburse loan",
+     "role": "Finance"
+    },
+    {
+     "id": "end",
+     "type": "end",
+     "label": "Closed"
+    }
+   ],
+   "edges": [
+    {
+     "source": "start",
+     "target": "doc"
+    },
+    {
+     "source": "doc",
+     "target": "cr"
+    },
+    {
+     "source": "cr",
+     "target": "dec"
+    },
+    {
+     "source": "dec",
+     "target": "mgr",
+     "condition": "yes"
+    },
+    {
+     "source": "dec",
+     "target": "rej",
+     "condition": "no"
+    },
+    {
+     "source": "mgr",
+     "target": "pay"
+    },
+    {
+     "source": "pay",
+     "target": "end"
+    },
+    {
+     "source": "rej",
+     "target": "end"
+    }
+   ]
+  }
+ }
+]

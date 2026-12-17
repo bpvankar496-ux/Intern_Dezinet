@@ -1,0 +1,33 @@
+type WfNode { id: String! type: String! label: String! role: String description: String sla: String }
+type WfEdge { source: String! target: String! condition: String }
+type Workflow { workflow_id: ID! name: String! nodes: [WfNode!]! edges: [WfEdge!]! source: String }
+
+input WfNodeInput { id: String! type: String! label: String! role: String description: String sla: String }
+input WfEdgeInput { source: String! target: String! condition: String }
+input WorkflowInput { workflow_id: ID! name: String! nodes: [WfNodeInput!]! edges: [WfEdgeInput!]! source: String }
+
+type ValidationResult { valid: Boolean! errors: [String!]! }
+type Suggestion { severity: String! title: String! detail: String! node_id: String }
+type VersionInfo { version: Int! created_at: String! }
+type AuthPayload { token: String! username: String! }
+
+type Query {
+  me: String
+  listGeneratedWorkflows: [Workflow!]!
+  workflow(id: ID!): Workflow
+  workflowVersions(id: ID!): [VersionInfo!]!
+  workflowVersion(id: ID!, version: Int!): Workflow
+  sharedWorkflow(token: String!): Workflow
+}
+type Mutation {
+  register(username: String!, password: String!): AuthPayload!
+  login(username: String!, password: String!): AuthPayload!
+  generateWorkflowFromText(prompt: String!): Workflow!
+  refineWorkflow(workflow: WorkflowInput!, instruction: String!): Workflow!
+  reviewWorkflow(workflow: WorkflowInput!): [Suggestion!]!
+  validateWorkflowGraph(workflow: WorkflowInput!): ValidationResult!
+  saveWorkflow(workflow: WorkflowInput!): Workflow!
+  deleteWorkflow(id: ID!): Boolean!
+  shareWorkflow(id: ID!): String!
+  unshareWorkflow(id: ID!): Boolean!
+}
