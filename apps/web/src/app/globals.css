@@ -1,0 +1,44 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
+
+/* Light theme only: dark: classes apply only if <html class="dark"> is set (it never is). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "DM Serif Display", Georgia, "Times New Roman", serif;
+  /* the app's "blue" buttons / tabs / chips become the brand green */
+  --color-blue-100: #dcfce7;
+  --color-blue-500: #22c55e;
+  --color-blue-600: #16a34a;
+  --color-blue-700: #15803d;
+}
+
+:root {
+  --bg: #f5f1e8;
+  --line: #e7e0d1;
+  --ink: #1c1917;
+  --muted: #78716c;
+  --brand: #16a34a;
+}
+
+html { color-scheme: light; scroll-behavior: smooth; }
+
+body {
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(rgba(28, 25, 23, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(28, 25, 23, 0.045) 1px, transparent 1px);
+  background-size: 60px 60px;
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+h1, h2 { font-family: var(--font-serif); font-weight: 400; letter-spacing: -0.01em; }
+
+@layer base {
+  *, ::before, ::after { border-color: var(--line); }
+}
+
+input, textarea, select { background-color: #fff; }
+input:focus, textarea:focus, select:focus { outline: 2px solid #86efac; outline-offset: 1px; }
