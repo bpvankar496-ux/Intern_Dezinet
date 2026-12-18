@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { getUser } from "@/lib/auth";
+import { clearSession, getUser } from "@/lib/auth";
 
 const FEATURES = [
   { icon: "🧠", tag: "Gemini · Claude · OpenAI", title: "AI Workflow Generator", text: "Describe a process in English, Gujarati or Hindi — type or speak — and get a clean node-and-edge workflow." },
@@ -45,7 +45,7 @@ function MiniFlow() {
 export default function Landing() {
   const [user, setUser] = useState<string | null>(null);
   useEffect(() => setUser(getUser()), []);
-  const start = user ? "/dashboard" : "/login?mode=register&next=/dashboard";
+  const start = user ? "/dashboard" : "/login?mode=register";
   const btn = "rounded-xl px-5 py-3 font-semibold transition";
 
   return (
@@ -62,10 +62,10 @@ export default function Landing() {
           </nav>
           <span className="flex-1 md:hidden" />
           {user ? (
-            <Link href="/dashboard" className="rounded-lg bg-green-600 px-4 py-2 text-sm font-semibold text-white hover:bg-green-700">Open dashboard</Link>
+            <><Link href="/dashboard" className="rounded-lg bg-green-600 px-4 py-2 text-sm font-semibold text-white hover:bg-green-700">Open dashboard</Link><button className="rounded-lg border bg-white px-4 py-2 text-sm hover:bg-stone-50" onClick={() => { clearSession(); window.location.href = "/"; }}>Log out</button></>
           ) : (
             <>
-              <Link href="/login?next=/dashboard" className="rounded-lg border bg-white px-4 py-2 text-sm hover:bg-stone-50">Sign in</Link>
+              <Link href="/login" className="rounded-lg border bg-white px-4 py-2 text-sm hover:bg-stone-50">Sign in</Link>
               <Link href={start} className="rounded-lg bg-green-600 px-4 py-2 text-sm font-semibold text-white hover:bg-green-700">Get started</Link>
             </>
           )}

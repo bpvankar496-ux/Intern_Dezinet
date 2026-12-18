@@ -38,3 +38,5 @@ node_modules/
 .next/
 .env
 .env.local
+
+services/api-gateway/data/
