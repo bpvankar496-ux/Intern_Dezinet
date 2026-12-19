@@ -40,3 +40,5 @@ node_modules/
 .env.local
 
 services/api-gateway/data/
+__pycache__/
+.pytest_cache/
