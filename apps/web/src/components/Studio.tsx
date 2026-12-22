@@ -3,7 +3,6 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import NavBar from "./NavBar";
 import NodeEditor from "./NodeEditor";
 import WorkflowCanvas from "./WorkflowCanvas";
-import CodePreview, { CODE_FORMATS, type CodeFormat } from "./CodePreview";
 import ProgressSteps from "./ProgressSteps";
 import SimulationPanel from "./SimulationPanel";
 import ReviewPanel from "./ReviewPanel";
@@ -20,8 +19,10 @@ import { EXAMPLES } from "@/lib/workflow-utils";
 import { GENERATE, GET, REFINE, SAVE, SHARE, UNSHARE, VALIDATE } from "@/graphql/workflow-queries";
 import type { Workflow } from "@/types/workflow";
 
-type Tab = "canvas" | "edit" | "code" | "history";
+type Tab = "canvas" | "edit" | "history";
 const TABS: Tab[] = ["canvas", "edit", "history"];
+
+const errMsg = (e: unknown) => (e instanceof Error ? e.message : String(e));
 
 export default function Studio({ id }: { id?: string }) {
   const [prompt, setPrompt] = useState("");
@@ -29,9 +30,9 @@ export default function Studio({ id }: { id?: string }) {
   const [saved, setSaved] = useState(true);
   const [persisted, setPersisted] = useState(false); // exists in the database (has a version history)
   const [versionsKey, setVersionsKey] = useState(0);
-  const [validation, setValidation] = useState<ValidationResult | null>(null);
+  const [checked, setChecked] = useState<{ wf: Workflow; result: ValidationResult } | null>(null);
+  const validation = checked && checked.wf === wf ? checked.result : null; // ignore results for an older workflow
   const [tab, setTab] = useState<Tab>("canvas");
-  const [codeFmt, setCodeFmt] = useState<CodeFormat>("json");
   const [stage, setStage] = useState(-1); // -1 = idle
   const [instruction, setInstruction] = useState("");
   const [refining, setRefining] = useState(false);
@@ -44,7 +45,7 @@ export default function Studio({ id }: { id?: string }) {
   const [shareUrl, setShareUrl] = useState("");
   const lastPush = useRef(0);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
-
+// eslint-disable-next-line @next/next/no-location-assign-relative-destination
   useEffect(() => { if (!getToken()) window.location.href = "/login"; }, []);
 
   useEffect(() => {
@@ -57,11 +58,10 @@ export default function Studio({ id }: { id?: string }) {
   // live validation (debounced) after every change
   useEffect(() => {
     if (!wf) return;
-    setValidation(null);
     const t = setTimeout(() => {
       gql<{ validateWorkflowGraph: ValidationResult }>(VALIDATE, { workflow: wf })
-        .then((d) => setValidation(d.validateWorkflowGraph))
-        .catch(() => setValidation({ valid: false, errors: ["Validation service unreachable"] }));
+        .then((d) => setChecked({ wf, result: d.validateWorkflowGraph }))
+        .catch(() => setChecked({ wf, result: { valid: false, errors: ["Validation service unreachable"] } }));
     }, 500);
     return () => clearTimeout(t);
   }, [wf]);
@@ -115,7 +115,7 @@ export default function Studio({ id }: { id?: string }) {
     try {
       if (file.size > MAX_IMPORT_BYTES) throw new Error("File is too large (max 1 MB)");
       loadNew(parseImport(await file.text(), file.name));
-    } catch (e: any) { setError(e.message); }
+    } catch (e) { setError(errMsg(e)); }
   };
 
   const generate = async () => {
@@ -125,7 +125,7 @@ export default function Studio({ id }: { id?: string }) {
       const d = await gql<{ generateWorkflowFromText: Workflow }>(GENERATE, { prompt });
       setWf(d.generateWorkflowFromText); setSaved(true); setPersisted(true); setHistory([]); resetHistory();
       setTab("canvas"); setShowSim(false); setShareUrl(""); setVersionsKey((k) => k + 1);
-    } catch (e: any) { setError(e.message); }
+    } catch (e) { setError(errMsg(e)); }
     finally { if (timer.current) clearInterval(timer.current); setStage(-1); }
   };
 
@@ -135,14 +135,14 @@ export default function Studio({ id }: { id?: string }) {
     try {
       const d = await gql<{ refineWorkflow: Workflow }>(REFINE, { workflow: wf, instruction });
       edit(d.refineWorkflow, true); setHistory((h) => [...h, instruction]); setInstruction("");
-    } catch (e: any) { setError(e.message); }
+    } catch (e) { setError(errMsg(e)); }
     finally { setRefining(false); }
   };
 
   const save = async () => {
     if (!wf) return;
     try { await gql(SAVE, { workflow: wf }); setSaved(true); setPersisted(true); setVersionsKey((k) => k + 1); setError(""); }
-    catch (e: any) { setError(e.message); }
+    catch (e) { setError(errMsg(e)); }
   };
 
   const share = async () => {
@@ -150,11 +150,11 @@ export default function Studio({ id }: { id?: string }) {
     try {
       const d = await gql<{ shareWorkflow: string }>(SHARE, { id: wf.workflow_id });
       setShareUrl(`${window.location.origin}/share/${d.shareWorkflow}`);
-    } catch (e: any) { setError(e.message); }
+    } catch (e) { setError(errMsg(e)); }
   };
   const unshare = async () => {
     if (!wf) return;
-    try { await gql(UNSHARE, { id: wf.workflow_id }); setShareUrl(""); } catch (e: any) { setError(e.message); }
+    try { await gql(UNSHARE, { id: wf.workflow_id }); setShareUrl(""); } catch (e) { setError(errMsg(e)); }
   };
 
   const busy = stage >= 0;
@@ -259,16 +259,6 @@ export default function Studio({ id }: { id?: string }) {
                 </>
               )}
               {tab === "edit" && <NodeEditor workflow={wf} onChange={edit} />}
-              {tab === "code" && (
-                <>
-                  <div className="flex gap-1">
-                    {CODE_FORMATS.map((f) => (
-                      <button key={f} onClick={() => setCodeFmt(f)} className={`rounded border px-3 py-1 text-xs ${codeFmt === f ? "border-blue-600" : "opacity-60"}`}>{f}</button>
-                    ))}
-                  </div>
-                  <CodePreview workflow={wf} format={codeFmt} />
-                </>
-              )}
               {tab === "history" && (
                 <HistoryPanel wf={wf} persisted={persisted} refreshKey={versionsKey} onRestore={(w) => { edit(w, true); setTab("canvas"); }} />
               )}

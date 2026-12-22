@@ -9,7 +9,7 @@ const WF = {
   edges: [{ source: "start", target: "end" }],
 };
 
-vi.mock("next/link", () => ({ default: ({ children }: any) => children }));
+vi.mock("next/link", () => ({ default: ({ children }: { children: import("react").ReactNode }) => children }));
 vi.mock("./WorkflowCanvas", () => ({ default: () => <div data-testid="canvas" /> }));
 vi.mock("@/lib/graphql-client", () => ({
   gql: vi.fn(async (q: string) => {
