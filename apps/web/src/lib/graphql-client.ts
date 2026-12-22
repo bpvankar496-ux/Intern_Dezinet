@@ -15,7 +15,7 @@ export async function gql<T>(query: string, variables?: Record<string, unknown>)
     // an expired/missing session on a protected call sends the user to the login page
     if (err.extensions?.code === "UNAUTHENTICATED" && /log in/i.test(err.message) && typeof window !== "undefined") {
       clearSession();
-      window.location.href = "/login?next=" + encodeURIComponent(window.location.pathname);
+      window.location.href = "/login";
     }
     throw new Error(err.message);
   }

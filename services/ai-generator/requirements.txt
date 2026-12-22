@@ -1,0 +1,6 @@
+pydantic>=2
+pyyaml
+pytest
+grpcio
+grpcio-tools
+jsonschema

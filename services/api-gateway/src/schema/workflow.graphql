@@ -12,6 +12,7 @@ type VersionInfo { version: Int! created_at: String! }
 type AuthPayload { token: String! username: String! }
 
 type Query {
+  health: String!
   me: String
   listGeneratedWorkflows: [Workflow!]!
   workflow(id: ID!): Workflow

@@ -17,6 +17,7 @@ const call = (method: string, req: object) =>
     )
   );
 
+export const checkHealth = () => call("CheckHealth", {});
 export const generate = (prompt: string) => call("GenerateWorkflow", { prompt });
 export const refine = (workflowJson: string, instruction: string) =>
   call("RefineWorkflow", { workflow_json: workflowJson, instruction });

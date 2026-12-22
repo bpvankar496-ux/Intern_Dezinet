@@ -2,11 +2,15 @@ syntax = "proto3";
 package workflow;
 
 service WorkflowGenerator {
+  rpc CheckHealth(HealthRequest) returns (HealthResponse);
   rpc GenerateWorkflow(GenerateRequest) returns (GenerateResponse);
   rpc RefineWorkflow(RefineRequest) returns (GenerateResponse);
   rpc ValidateWorkflow(ValidateRequest) returns (ValidateResponse);
   rpc ReviewWorkflow(ReviewRequest) returns (ReviewResponse);
 }
+
+message HealthRequest {}
+message HealthResponse { string status = 1; }
 
 message GenerateRequest { string prompt = 1; }
 message RefineRequest {

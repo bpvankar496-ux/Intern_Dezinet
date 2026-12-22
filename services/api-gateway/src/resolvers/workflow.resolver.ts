@@ -1,7 +1,7 @@
 import { GraphQLError } from "graphql";
 import { LLM_LIMIT_PER_HOUR } from "../config";
 import { hashPassword, signToken, verifyPassword } from "../services/auth";
-import { generate, refine, review, validate } from "../services/generator.service";
+import { checkHealth, generate, refine, review, validate } from "../services/generator.service";
 import { allow } from "../services/ratelimit";
 import * as store from "../services/store";
 
@@ -27,6 +27,7 @@ function credentials(username: string, password: string) {
 
 export const resolvers = {
   Query: {
+    health: async () => (await checkHealth().catch(unavailable)).status,
     me: (_: unknown, __: unknown, ctx: Ctx) => ctx.user?.username ?? null,
     listGeneratedWorkflows: (_: unknown, __: unknown, ctx: Ctx) => store.listAll(need(ctx).uid),
     workflow: (_: unknown, { id }: { id: string }, ctx: Ctx) => store.getOne(need(ctx).uid, id),

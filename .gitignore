@@ -42,3 +42,4 @@ node_modules/
 services/api-gateway/data/
 __pycache__/
 .pytest_cache/
+services/ai-generator/app/generated/
