@@ -49,11 +49,11 @@ export default function Landing() {
   const btn = "rounded-xl px-5 py-3 font-semibold transition";
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen overflow-x-clip">
       <header className="sticky top-0 z-20 border-b bg-[#f5f1e8]/85 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center gap-8 px-6 py-3">
+        <div className="mx-auto flex max-w-6xl items-center gap-2 px-3 py-3 sm:gap-8 sm:px-6">
           <Link href="/" className="flex items-center gap-2 font-bold">
-            <span className="grid h-7 w-7 place-items-center rounded-lg bg-green-600 text-sm text-white">⛓</span>AI Workflow Engine
+            <span className="grid h-7 w-7 place-items-center rounded-lg bg-green-600 text-sm text-white">⛓</span><span className="hidden sm:inline">AI Workflow Engine</span>
           </Link>
           <nav className="hidden flex-1 justify-center gap-8 text-sm text-stone-600 md:flex">
             <a href="#features" className="hover:text-stone-900">Features</a>
