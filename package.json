@@ -2,7 +2,7 @@
   "name": "ai-workflow-generation-engine",
   "private": true,
   "scripts": {
-    "dev": "concurrently --kill-others-on-fail -n AI,API,WEB -c magenta,cyan,green \"npm run dev:ai\" \"npm run dev:api\" \"npm run dev:web\"",
+    "dev": "node --env-file-if-exists=.env node_modules/concurrently/dist/bin/concurrently.js --kill-others-on-fail -n AI,API,WEB -c magenta,cyan,green \"npm run dev:ai\" \"npm run dev:api\" \"npm run dev:web\"",
     "dev:ai": "cd services/ai-generator && venv\\Scripts\\python -m app.grpc_server",
     "dev:api": "npm --prefix services/api-gateway run dev",
     "dev:web": "npm --prefix apps/web run dev"
@@ -11,3 +11,4 @@
     "concurrently": "^9.0.0"
   }
 }
+

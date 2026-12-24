@@ -21,6 +21,7 @@ type Query {
   sharedWorkflow(token: String!): Workflow
 }
 type Mutation {
+  loginWithGoogle(credential: String!): AuthPayload!
   register(username: String!, password: String!): AuthPayload!
   login(username: String!, password: String!): AuthPayload!
   generateWorkflowFromText(prompt: String!): Workflow!

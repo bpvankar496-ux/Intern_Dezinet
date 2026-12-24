@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import GoogleButton from "@/components/GoogleButton";
 import { useEffect, useState } from "react";
 import { gql } from "@/lib/graphql-client";
 import { LOGIN, REGISTER } from "@/graphql/workflow-queries";
@@ -49,6 +50,7 @@ export default function Login() {
           <button className="w-full rounded-xl bg-green-600 py-3 font-semibold text-white hover:bg-green-700 disabled:opacity-50" disabled={busy || !u || !p} onClick={submit}>
             {mode === "login" ? "Log in" : "Register"}
           </button>
+          <GoogleButton onError={setErr} onDone={() => { window.location.href = safeNext(); }} />
           <button className="text-sm text-green-700 underline" onClick={() => setMode(mode === "login" ? "register" : "login")}>
             {mode === "login" ? "No account? Register" : "Have an account? Log in"}
           </button>

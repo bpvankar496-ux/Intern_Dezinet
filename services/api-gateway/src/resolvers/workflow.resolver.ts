@@ -1,3 +1,4 @@
+import { OAuth2Client } from "google-auth-library";
 import { GraphQLError } from "graphql";
 import { LLM_LIMIT_PER_HOUR } from "../config";
 import { hashPassword, signToken, verifyPassword } from "../services/auth";
@@ -25,6 +26,9 @@ function credentials(username: string, password: string) {
   if (password.length < 8 || password.length > 128) fail("Password must be 8-128 characters");
 }
 
+try { process.loadEnvFile(); } catch {} // reads services/api-gateway/.env
+const google = new OAuth2Client();
+
 export const resolvers = {
   Query: {
     health: async () => (await checkHealth().catch(unavailable)).status,
@@ -36,6 +40,15 @@ export const resolvers = {
     sharedWorkflow: (_: unknown, { token }: { token: string }) => store.getShared(token),
   },
   Mutation: {
+    loginWithGoogle: async (_: unknown, { credential }: { credential: string }) => {
+      const audience = process.env.GOOGLE_CLIENT_ID ?? fail("Google sign-in is not configured");
+      const p = await google.verifyIdToken({ idToken: credential, audience })
+        .then((t) => t.getPayload(), () => undefined);
+      if (!p?.email || !p.email_verified) return fail("Google sign-in failed", "UNAUTHENTICATED");
+      // An email has "@", which password registration rejects, so the two kinds of account never clash.
+      const uid = store.findUser(p.email)?.id ?? store.createUser(p.email, "google", "");
+      return { token: signToken(uid, p.email), username: p.email };
+    },
     register: (_: unknown, a: { username: string; password: string }, ctx: Ctx) => {
       if (!allow(`auth:${ctx.ip}`, 10, 600_000)) fail("Too many attempts. Wait a few minutes.", "RATE_LIMITED");
       credentials(a.username, a.password);
