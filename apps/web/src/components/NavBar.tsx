@@ -1,11 +1,11 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { clearSession, getUser } from "@/lib/auth";
 
 export default function NavBar() {
-  const [user, setUser] = useState<string | null>(null);
-  useEffect(() => setUser(getUser()), []);
+  // reads the saved user in the browser; the server renders it as logged out
+  const user = useSyncExternalStore(() => () => {}, getUser, () => null);
   return (
     <nav className="sticky top-0 z-20 flex flex-wrap items-center gap-x-3 gap-y-2 sm:gap-6 border-b bg-[#f5f1e8]/85 px-3 py-3 backdrop-blur sm:px-6">
       <Link href="/" className="flex items-center gap-2 font-bold">
